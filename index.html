@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineScope — Каталог сериалов</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <button type="button" class="logo" id="logoBtn">Cine<span>Scope</span></button>
+      <form class="search-form" id="searchForm">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Найти сериал (например: Breaking Bad, Dark, Office)..."
+          autocomplete="off"
+        />
+        <button type="submit">Поиск</button>
+      </form>
+      <div class="nav-actions">
+        <button type="button" class="btn-outline" id="favToggleBtn" aria-pressed="false">
+          Избранное <span class="badge" id="favCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <h1 id="sectionTitle">Все сериалы</h1>
+      <select id="sortSelect" class="sort-select" aria-label="Сортировка сериалов">
+        <option value="default">По порядку</option>
+        <option value="newest">Сначала новые</option>
+        <option value="oldest">Сначала старые</option>
+        <option value="title">По названию (А–Я)</option>
+      </select>
+    </div>
+
+    <div id="statusMsg" class="status-msg hidden" role="status" aria-live="polite"></div>
+    <div id="moviesGrid" class="movies-grid"></div>
+  </main>
+
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно">&times;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
