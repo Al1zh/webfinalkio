@@ -1,51 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CineScope — Каталог сериалов</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Cloud — Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
-      <button type="button" class="logo" id="logoBtn">Cine<span>Scope</span></button>
-      <form class="search-form" id="searchForm">
-        <input
-          type="text"
-          id="searchInput"
-          placeholder="Найти сериал (например: Breaking Bad, Dark, Office)..."
-          autocomplete="off"
-        />
-        <button type="submit">Поиск</button>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cloud home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>Cloud<span class="brand-dot">.</span></span>
+      </a>
+      <div class="clock"><strong id="clock">10:42 AM</strong><span id="date">Monday, May 12</span></div>
+      <form class="search" id="searchForm">
+        <span class="search-icon">⌕</span>
+        <input id="citySearch" aria-label="Search city" placeholder="Search city..." value="Bishkek" autocomplete="off">
+        <kbd>⌘ K</kbd>
       </form>
-      <div class="nav-actions">
-        <button type="button" class="btn-outline" id="favToggleBtn" aria-pressed="false">
-          Избранное <span class="badge" id="favCount">0</span>
-        </button>
+      <div class="toolbar">
+        <button class="control location-btn" id="locationBtn"><span>⌖</span> My location</button>
+        <div class="control unit-switch"><button class="active" data-unit="C">°C</button><button data-unit="F">°F</button></div>
+        <div class="control theme-switch"><button id="lightMode" aria-label="Light theme">☼</button><button id="darkMode" class="active" aria-label="Dark theme">☾</button></div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <div class="toolbar">
-      <h1 id="sectionTitle">Все сериалы</h1>
-      <select id="sortSelect" class="sort-select" aria-label="Сортировка сериалов">
-        <option value="default">По порядку</option>
-        <option value="newest">Сначала новые</option>
-        <option value="oldest">Сначала старые</option>
-        <option value="title">По названию (А–Я)</option>
-      </select>
-    </div>
+    <main class="dashboard">
+      <section class="hero-grid">
+        <article class="panel current-card">
+          <div class="current-top">
+            <div><h2><span class="pin">⌖</span> <span id="cityName">Portland, Oregon</span></h2><p>Local time · <span id="localTime">10:42 AM</span></p></div>
+          </div>
+          <div class="current-weather">
+            <div><p class="condition" id="condition">Partly cloudy</p><div class="big-temp" id="currentTemp">18°</div></div>
+            <div class="weather-art partly" aria-label="Partly cloudy"><span class="sun"></span><span class="cloud cloud-back"></span><span class="cloud cloud-front"></span></div>
+          </div>
+          <div class="feels">Feels like <b id="feels">17°</b><span>H: <b id="high">22°</b></span><span>L: <b id="low">12°</b></span></div>
+          <div class="tip"><span>♧</span> <span id="weatherTip">Light jacket recommended this evening</span></div>
+        </article>
 
-    <div id="statusMsg" class="status-msg hidden" role="status" aria-live="polite"></div>
-    <div id="moviesGrid" class="movies-grid"></div>
-  </main>
+        <article class="panel hourly-panel">
+          <div class="panel-heading">
+            <h3>Today's forecast</h3>
+            <button id="hourlyDetailsBtn" class="link-btn">24 hours <span>→</span></button>
+          </div>
+          <div class="hourly-summary"><strong id="hourlyTemp">20°</strong><span>5 PM · Feels like 19°</span><small>● 24% precipitation</small></div>
+          <svg class="temperature-chart" viewBox="0 0 900 100" preserveAspectRatio="none" aria-label="Temperature trend">
+            <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#57c7d8" stop-opacity=".22"/><stop offset="1" stop-color="#57c7d8" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 68 C70 60 95 48 155 50 S230 56 290 40 S390 20 455 28 S560 42 620 44 S720 66 790 66 S850 54 900 58 L900 100 L0 100Z" fill="url(#area)"/>
+            <path d="M0 68 C70 60 95 48 155 50 S230 56 290 40 S390 20 455 28 S560 42 620 44 S720 66 790 66 S850 54 900 58" fill="none" stroke="#58c7d8" stroke-width="2.5"/>
+          </svg>
+          <div class="hours" id="hours"></div>
+        </article>
+      </section>
 
-  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно">&times;</button>
-      <div class="modal-content" id="modalContent"></div>
+      <section class="conditions-section">
+        <div class="section-head"><div><span class="eyebrow">LIVE CONDITIONS</span><h2>Weather at a glance</h2></div><span class="updated"><i></i> Updated just now</span></div>
+        <div class="metrics-grid">
+          <article class="panel wind-card">
+            <div class="metric-title"><span>≋</span><h3>Wind</h3><button class="dots" aria-label="Wind details">•••</button></div>
+            <div class="wind-content"><div class="compass"><span class="north">N</span><span class="compass-center">WSW</span><i></i></div><div class="wind-stats"><strong>14<small> km/h</small></strong><span>Wind speed</span><hr><p>Gusts <b>23 km/h</b></p><hr><p>Direction <b>247° WSW</b></p></div></div>
+          </article>
+          <article class="panel metric-card humidity">
+            <div class="metric-title"><span>♢</span><h3>Humidity</h3></div><div class="metric-number">64<small>%</small></div><div class="meter"><i style="width:64%"></i></div><div class="metric-foot"><span>Dew point</span><b>11°</b></div><p class="muted">Comfortable humidity levels</p>
+          </article>
+          <article class="panel metric-card uv">
+            <div class="metric-title"><span>☼</span><h3>UV index</h3><span class="pill amber">Moderate</span></div><div class="metric-number">4<small>/11</small></div><div class="uv-scale"><i></i><i></i><i></i><i></i><i></i><b></b></div><p class="muted">Protection recommended</p><hr><p class="advice">Use SPF 30+ from 11 AM–3 PM</p>
+          </article>
+          <article class="panel metric-card pressure">
+            <div class="metric-title"><span>⌁</span><h3>Pressure</h3></div><div class="metric-number smaller">1,018<small> hPa</small></div><div class="rising"><span>↗</span><div><b>Rising</b><small>+2 hPa in 3 hours</small></div></div><svg class="pressure-chart" viewBox="0 0 300 55" preserveAspectRatio="none"><path d="M0 42 C40 45 48 32 85 36 S140 39 175 27 S220 29 245 15 S280 20 300 10" fill="none" stroke="#70cfa7" stroke-width="2"/></svg>
+          </article>
+          <article class="panel visibility-card">
+            <div class="metric-title"><span>◎</span><h3>Visibility & clouds</h3></div><div class="visibility-stats"><div><span>Visibility</span><strong>16.2<small> km</small></strong><em>Excellent</em></div><div><span>Cloud cover</span><strong>42<small>%</small></strong><em>Scattered</em></div></div><div class="meter visibility-meter"><i></i></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel air-card">
+          <div class="metric-title"><h3>Air quality</h3><span class="pill green">Good</span></div>
+          <div class="air-main"><div class="aqi-ring"><strong>28</strong><small>US AQI</small></div><div><b>Air is clear</b><p class="muted">Perfect for outdoor activities.</p></div></div>
+          <div class="air-details"><div>PM2.5 <b>7</b></div><div>PM10 <b>14</b></div><div>O₃ <b>21</b></div></div>
+        </article>
+        <article class="panel daylight-card">
+          <div class="metric-title"><span>☼</span><h3>Sun & daylight</h3></div>
+          <div class="sun-times"><div><span>Sunrise</span><b>5:42 AM</b></div><div><span>Sunset</span><b>8:28 PM</b></div></div>
+          <div class="sun-arc"><span>☼</span></div><div class="daylight-foot"><span>14h 46m daylight</span><b>34% complete</b></div>
+        </article>
+      </section>
+
+      <section class="bottom-grid" id="weekly">
+        <article class="panel weekly-card">
+          <div class="panel-heading">
+            <h3>7-day forecast</h3>
+            <button id="weeklyDetailsBtn" class="link-btn">Details <span>→</span></button>
+          </div>
+          <div id="weekRows"></div>
+        </article>
+        <article class="panel compare-card">
+          <div class="panel-heading"><div><h3>Compare cities</h3><p class="muted">Your places, side by side</p></div><button class="add-city" id="addCity">+ Add city</button></div>
+          <div class="city-cards" id="cityCards"></div>
+        </article>
+      </section>
+      <footer>Cloud Weather <span>·</span> Weather concept interface</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div id="detailsModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">×</button>
+      <h2 id="modalTitle">Details</h2>
+      <div id="modalBody"></div>
     </div>
   </div>
 
